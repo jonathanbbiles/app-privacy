@@ -3,224 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Backyard homes in Long Beach: check your lot and see pre-approved ADU plans</title>
-<meta name="description" content="Type a Long Beach address. See your lot drawn to scale, its zoning, coastal and historic status, and the backyard home (ADU) plans the city lists as pre-approved.">
+<title>Will a backyard home fit on your lot? Free check for LA County</title>
+<meta name="description" content="Type any Los Angeles County address. See your lot and buildings drawn to scale, and whether a backyard home (ADU) looks like it fits.">
 <link rel="canonical" href="https://jonathanbbiles.github.io/app-privacy/backyard/">
-<style>
-:root{--paper:#fff;--wash:#eaf0ec;--ink:#17271f;--soft:#52645a;--line:#c5d2ca;--leaf:#1d6b46;--sun:#f3b52f;--warn:#8a3b12}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
-main,footer .in{max-width:760px;margin:0 auto;padding:0 20px}
-a{color:var(--leaf)}
-h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,8.4vw,52px);letter-spacing:-.02em;font-weight:700}
-h2{font-size:26px;letter-spacing:-.01em;margin:56px 0 14px}
-h3{font-size:20px}
-p{margin:0 0 14px;max-width:62ch}
-.top{background:var(--wash);padding:44px 0 36px}
-.top p{margin:14px 0 22px;font-size:18px}
-form{display:flex;gap:8px;flex-wrap:wrap}
-label{width:100%;font-weight:600;font-size:15px}
-input{flex:1 1 230px;min-width:0;font:inherit;padding:13px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
-button{font:inherit;font-weight:700;padding:13px 20px;min-height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--ink);color:#fff;cursor:pointer}
-button.pick{background:#fff;color:var(--ink);flex:1}
-button.pick[aria-pressed=true]{background:var(--sun)}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.small{font-size:14px;color:var(--soft)}
-#msg{min-height:26px;margin:12px 0 0;font-weight:600}
-#msg.bad{color:var(--warn)}
-#result{padding-top:32px}
-#result[hidden]{display:none}
-#map{display:block;width:100%;height:min(94vw,470px);background:var(--wash);border-radius:10px;touch-action:pan-y}
-#map .near{fill:#fff;stroke:var(--line);stroke-width:1.2;cursor:pointer}
-#map .mine{fill:#d2e8da;stroke:var(--leaf);stroke-width:2.5}
-#map .home{fill:var(--sun);stroke:var(--ink);stroke-width:2;cursor:grab;touch-action:none}
-#map text{font:700 13px "Avenir Next",system-ui,sans-serif;fill:var(--ink);pointer-events:none;text-anchor:middle}
-.picks{display:flex;gap:8px;margin:12px 0 8px}
-dl{margin:26px 0 0;border-top:2px solid var(--ink)}
-dl div{display:grid;grid-template-columns:minmax(104px,28%) 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
-dt{font-weight:700}dd{margin:0}
-.plan{border-top:2px solid var(--ink);padding:20px 0 14px}
-.plan p{margin:6px 0 10px}
-.plan .facts{font-weight:600}
-.act{display:flex;gap:10px;flex-wrap:wrap}
-.act a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-weight:700;text-decoration:none}
-.act a.main{background:var(--sun)}
-.note{background:#fdf2d6;border-radius:8px;padding:14px 16px;margin:16px 0}
-ol{padding-left:22px;margin:0}ol li{margin:0 0 12px;padding-left:4px;max-width:62ch}
-footer{margin-top:60px;padding:28px 0 48px;background:var(--wash)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<meta property="og:title" content="Will a backyard home fit on your lot? Free check for LA County">
+<meta property="og:description" content="Type any Los Angeles County address. See your lot and buildings drawn to scale, and whether a backyard home (ADU) looks like it fits.">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-<body>
+<body data-town="Los Angeles">
 <header class="top"><main>
-<h1>What could you build in your Long Beach backyard?</h1>
-<p>Type your address. We'll draw your lot, check the city's maps, and show the backyard homes the city lists as pre-approved.</p>
-<form id="f">
-<label for="a">Street address</label>
-<input id="a" name="a" autocomplete="street-address" placeholder="4600 Virginia Rd" required maxlength="100">
-<button id="go">Check my lot</button>
-</form>
+<nav aria-label="Areas"><a href="./" aria-current=page>LA County</a><a href="los-angeles/">Los Angeles</a><a href="long-beach/">Long Beach</a></nav>
+<h1>Will a backyard home fit on your lot?</h1>
+<p>Type any address in Los Angeles County. We'll draw your lot and its buildings to scale and look for room.</p>
+<form id="f"><label for="a">Street address and city</label>
+<input id="a" name="a" autocomplete="street-address" placeholder="Number, street, city" required maxlength="120">
+<button id="go">Check my lot</button></form>
 <div id="msg" role="status" aria-live="polite"></div>
-<p class="small" style="margin:6px 0 0">Your address goes to the U.S. Census address finder, and its map location to the city's map service. We don't store it.</p>
+<p class="small" style="margin:6px 0 0">Your address goes to the U.S. Census address finder, and its map location to county and city map services. We don't store it.</p>
 </main></header>
-
 <main>
 <section id="result" hidden>
 <h2 id="where" style="margin-top:0" tabindex="-1"></h2>
-<p>Green is the lot we found. Wrong one? Tap yours. Drag the yellow block to try spots.</p>
-<svg id="map" role="img" aria-label="Your lot and the lots around it, drawn to scale"></svg>
-<div class="picks" role="group" aria-label="Home size">
-<button type="button" class="pick" data-s="415" aria-pressed="false">415 sq ft</button>
-<button type="button" class="pick" data-s="800" aria-pressed="true">800 sq ft</button>
+<p id="sure"></p>
+<svg id="map" role="img" aria-label="Your lot and its buildings, drawn to scale, with a movable backyard home"></svg>
+<p id="verdict"></p><p id="vnote"></p>
+<div class="size" role="group" aria-label="Your own size">
+<p><strong id="sqft"></strong> <span id="fits" role="status"></span></p>
+<label for="w">Length <span id="wv"></span></label><input id="w" type="range" min="10" max="60" step="1">
+<label for="d">Width <span id="dv"></span></label><input id="d" type="range" min="10" max="60" step="1">
+<div class="picks"><button type="button" class="pick" id="turn">Turn it</button><button type="button" class="pick" id="find">Find a spot</button></div>
 </div>
-<p class="small">The yellow block is the right size but not the real plan's shape. Your existing house isn't drawn, so allow for it. A new detached home generally sits 4 feet or more from the side and rear lot lines.</p>
+<p class="small">This is a first look, not a survey. It uses 2023 building outlines, keeps 4 feet from lot lines and allows 6 feet between buildings. It can't see pools, trees, slopes, power lines or easements. The block shows size, not a real plan's shape.</p>
 <dl id="facts"></dl>
 </section>
-
-<section>
-<h2>Plans the city lists</h2>
-<p>These are the two on Long Beach's pre-approved page. You buy the drawings from the designer, who sets the price.</p>
-<article class="plan">
-<h3>The Casita</h3>
-<p class="facts">415 sq ft, 1 bedroom, 1 bath, one story</p>
+<section data-city="lb" hidden>
+<h2>Long Beach pre-approved plans</h2>
+<p>These are the two on the city's page. You buy the drawings from the designer, who sets the price.</p>
+<article class="plan"><h3>The Casita</h3><p class="facts">415 sq ft, 1 bedroom, 1 bath, one story</p>
 <p>Designed by Olfati Design Group, Long Beach. City plan PAADU-02.</p>
-<div class="act"><a class="main" data-call href="tel:+15626196768">Call the designer</a><a href="http://www.olfatidesign.com" rel="noopener">Website</a><a href="https://longbeach.gov/link/a2e473386fa64a89b08d253603db138a.aspx" rel="noopener">See the picture</a></div>
-</article>
-<article class="plan">
-<h3>The Sevila</h3>
-<p class="facts">800 sq ft, 2 bedrooms, 2 baths, one story</p>
+<div class="act"><a class="main" data-call href="tel:+15626196768">Call the designer</a><a href="http://www.olfatidesign.com" rel="noopener">Website</a><a href="https://longbeach.gov/link/a2e473386fa64a89b08d253603db138a.aspx" rel="noopener">See the picture</a></div></article>
+<article class="plan"><h3>The Sevila</h3><p class="facts">800 sq ft, 2 bedrooms, 2 baths, one story</p>
 <p>Designed by Olfati Design Group, Long Beach. City plan PAADU-01. Slab or raised foundation, with or without a 250 sq ft patio cover.</p>
-<div class="act"><a class="main" data-call href="tel:+15626196768">Call the designer</a><a href="http://www.olfatidesign.com" rel="noopener">Website</a><a href="https://longbeach.gov/link/c51742cd5f874be583ca65000a2cc18f.aspx" rel="noopener">See the picture</a></div>
-</article>
-<div class="note"><strong>Ask this before you pay:</strong> "Is this plan's city approval current?" A city page for the Sevila shows its approval ending 12/31/2025. The plan is still listed, so it may have been renewed. We couldn't confirm either way.</div>
-</section>
+<div class="act"><a class="main" data-call href="tel:+15626196768">Call the designer</a><a href="http://www.olfatidesign.com" rel="noopener">Website</a><a href="https://longbeach.gov/link/c51742cd5f874be583ca65000a2cc18f.aspx" rel="noopener">See the picture</a></div></article>
 
-<section>
-<h2>How it works</h2>
+<div class="note"><strong>Ask this before you pay:</strong> "Is this plan's city approval current?" A city page for the Sevila shows its approval ending 12/31/2025. It's still listed, so it may have been renewed. We couldn't confirm either way.</div>
+</section>
+<section data-city="la" hidden>
+<h2>Los Angeles pre-approved plans</h2>
+<p>The city lists these as approved. The YOU-ADU is free. You buy the others from the firm that drew them.</p>
+<p class="small" id="howmany">Showing all 52.</p>
+<table><thead><tr><th>Size</th><th>Rooms</th><th>Drawn by</th><th>Plan</th></tr></thead><tbody>
+<tr data-sf="248"><td>248 sq ft</td><td>1 bed</td><td>ERW Design</td><td>ADU62</td></tr>
+<tr data-sf="275"><td>275 sq ft</td><td>Studio</td><td>Lytemods</td><td>ADU43</td></tr>
+<tr data-sf="280"><td>280 sq ft</td><td>Studio</td><td>ADU Garage Designs</td><td>ADU89</td></tr>
+<tr data-sf="320"><td>320 sq ft</td><td>Studio</td><td>Plús Hús</td><td>ADU36</td></tr>
+<tr data-sf="336"><td>336 sq ft</td><td>Loft</td><td>Lytemods</td><td>ADU49</td></tr>
+<tr data-sf="351"><td>351 sq ft</td><td>Studio</td><td>Modal</td><td>ADU59</td></tr>
+<tr data-sf="400"><td>400 sq ft</td><td>1 bed</td><td>neXt Dwelling</td><td>ADU63</td></tr>
+<tr data-sf="400"><td>400 sq ft</td><td>1 bed</td><td>neXt Dwelling</td><td>ADU64</td></tr>
+<tr data-sf="400"><td>400 sq ft</td><td>1 bed</td><td>neXt Dwelling</td><td>ADU65</td></tr>
+<tr data-sf="400"><td>400 sq ft</td><td>1 bed</td><td>Mei Li Homes LLC</td><td>ADU76</td></tr>
+<tr data-sf="400"><td>400 sq ft</td><td>Studio</td><td>ADU Garage Designs</td><td>ADU90</td></tr>
+<tr data-sf="400"><td>400 sq ft</td><td>1 bed</td><td>ADU Garage Designs</td><td>ADU91</td></tr>
+<tr data-sf="401"><td>401 sq ft</td><td>Studio, 2 story</td><td>Moore Land Co. LLC</td><td>ADU87</td></tr>
+<tr data-sf="430"><td>430 sq ft</td><td>2 bed</td><td>Castleblock Inc.</td><td>ADU96</td></tr>
+<tr data-sf="432"><td>432 sq ft</td><td>1 bed</td><td>Modal</td><td>ADU60</td></tr>
+<tr data-sf="438"><td>438 sq ft</td><td>1 bed</td><td>Infinity Concept Inc.</td><td>ADU70</td></tr>
+<tr data-sf="438"><td>438 sq ft</td><td>1 bed</td><td>Plús Hús</td><td>ADU71</td></tr>
+<tr data-sf="453"><td>453 sq ft</td><td>1 bed</td><td>Lytemods</td><td>ADU44</td></tr>
+<tr data-sf="455"><td>455 sq ft</td><td>1 bed</td><td>City of Los Angeles (free)</td><td>YOU-ADU</td></tr>
+<tr data-sf="467"><td>467 sq ft</td><td>1 bed with loft</td><td>Swift Lee Office</td><td>ADU86</td></tr>
+<tr data-sf="497"><td>497 sq ft</td><td>1 bed</td><td>YD Group</td><td>ADU38</td></tr>
+<tr data-sf="497"><td>497 sq ft</td><td>1 bed</td><td>Buildoly</td><td>ADU84</td></tr>
+<tr data-sf="497"><td>497 sq ft</td><td>1 bed</td><td>Buildoly</td><td>ADU85</td></tr>
+<tr data-sf="500"><td>500 sq ft</td><td>1 bed</td><td>Cottage</td><td>ADU37</td></tr>
+<tr data-sf="502"><td>502 sq ft</td><td>1 bed, 2 story</td><td>Jennifer Bonner/MALL</td><td>ADU42</td></tr>
+<tr data-sf="512"><td>512 sq ft</td><td>1 bed</td><td>Cover</td><td>ADU79</td></tr>
+<tr data-sf="569"><td>569 sq ft</td><td>1 bed</td><td>Villa Homes</td><td>ADU39</td></tr>
+<tr data-sf="571"><td>571 sq ft</td><td>1 bed</td><td>Cover</td><td>ADU78</td></tr>
+<tr data-sf="600"><td>600 sq ft</td><td>1 bed</td><td>Complete Package Drafting</td><td>ADU34</td></tr>
+<tr data-sf="600"><td>600 sq ft</td><td>1 bed</td><td>neXt Dwelling</td><td>ADU54</td></tr>
+<tr data-sf="600"><td>600 sq ft</td><td>1 bed</td><td>neXt Dwelling</td><td>ADU66</td></tr>
+<tr data-sf="600"><td>600 sq ft</td><td>1 bed</td><td>HOMEIO</td><td>ADU81</td></tr>
+<tr data-sf="603"><td>603 sq ft</td><td>1 bed</td><td>Lytemods</td><td>ADU46</td></tr>
+<tr data-sf="628"><td>628 sq ft</td><td>Ask the firm</td><td>ARA-la Studio</td><td>ADU88</td></tr>
+<tr data-sf="695"><td>695 sq ft</td><td>1 bed</td><td>ERW Design</td><td>ADU82</td></tr>
+<tr data-sf="696"><td>696 sq ft</td><td>1 bed</td><td>Butterfly Dwellings</td><td>ADU95</td></tr>
+<tr data-sf="702"><td>702 sq ft</td><td>2 bed</td><td>Butterfly Dwellings</td><td>ADU92</td></tr>
+<tr data-sf="702"><td>702 sq ft</td><td>1 bed</td><td>Butterfly Dwellings</td><td>ADU93</td></tr>
+<tr data-sf="743"><td>743 sq ft</td><td>1 bed</td><td>YD Group</td><td>ADU83</td></tr>
+<tr data-sf="748"><td>748 sq ft</td><td>2 bed</td><td>Cottage</td><td>ADU33</td></tr>
+<tr data-sf="750"><td>750 sq ft</td><td>2 bed</td><td>Villa Homes</td><td>ADU35</td></tr>
+<tr data-sf="750"><td>750 sq ft</td><td>1 or 2 bed</td><td>Bright Space LLC</td><td>ADU74</td></tr>
+<tr data-sf="792"><td>792 sq ft</td><td>3 bed</td><td>Lytemods</td><td>ADU47</td></tr>
+<tr data-sf="847"><td>847 sq ft</td><td>1 bed</td><td>Tom Marble Architecture</td><td>ADU57</td></tr>
+<tr data-sf="870"><td>870 sq ft</td><td>2 bed</td><td>Cover</td><td>ADU77</td></tr>
+<tr data-sf="900"><td>900 sq ft</td><td>2 bed</td><td>YD Group</td><td>ADU80</td></tr>
+<tr data-sf="907"><td>907 sq ft</td><td>2 bed</td><td>Lytemods</td><td>ADU48</td></tr>
+<tr data-sf="1044"><td>1,044 sq ft</td><td>3 bed</td><td>Butterfly Dwellings</td><td>ADU94</td></tr>
+<tr data-sf="1080"><td>1,080 sq ft</td><td>3 bed</td><td>Infinity Concept Inc.</td><td>ADU72</td></tr>
+<tr data-sf="1180"><td>1,180 sq ft</td><td>3 bed, 2 story</td><td>YD Group</td><td>ADU75</td></tr>
+<tr data-sf="1197"><td>1,197 sq ft</td><td>3 bed, 2 story</td><td>Complete Package Drafting</td><td>ADU58</td></tr>
+<tr data-sf="1200"><td>1,200 sq ft</td><td>3 bed</td><td>Lytemods</td><td>ADU45</td></tr>
+</tbody></table>
+<div class="note"><strong>Check the status before you pay.</strong> Approvals expire, and our copy may be behind. The <a href="https://dbs.lacity.gov/adu/approved-standard-plans">city's own list</a> is the one that counts.</div>
+</section>
+<section data-city="county" hidden>
+<h2>Free county plans</h2>
+<p>Los Angeles County gives away three plans. They have to be built as drawn.</p>
+<table><thead><tr><th>Size</th><th>Rooms</th><th>Plan</th></tr></thead><tbody>
+<tr><td>800 sq ft</td><td>1 bed, 1 bath</td><td><a href="https://www.dpw.lacounty.gov/building-and-safety/docs/ADU_C_800.pdf">Plan C (PDF)</a></td></tr>
+<tr><td>1,200 sq ft</td><td>2 bed, 1 bath</td><td><a href="https://www.dpw.lacounty.gov/building-and-safety/docs/ADU_B_1200.pdf">Plan B (PDF)</a></td></tr>
+<tr><td>1,200 sq ft</td><td>3 bed, 1 bath</td><td><a href="https://www.dpw.lacounty.gov/building-and-safety/docs/ADU_A_1200.pdf">Plan A (PDF)</a></td></tr>
+</tbody></table>
+</section>
+<section data-city="other">
+<h2>Pre-approved plans in <span id="othercity">your city</span></h2>
+<p>State law tells every California city to run a pre-approved plan program and post the plans on its website. We haven't collected this city's yet. Search for the city's name and "pre-approved ADU plans", or call its building department.</p>
+</section>
+<section><h2>What to do next</h2>
 <ol>
-<li><strong>Check your lot</strong> above, then confirm it with the Planning Bureau at <a href="tel:+15625706194">562-570-6194</a>.</li>
-<li><strong>Buy the plan</strong> from its designer. They also prepare the site plan for your lot.</li>
-<li><strong>Book the Permit Center.</strong> Outside the coastal zone and historic districts, a pre-approved plan can be reviewed at the counter, and the permit can be issued the same day if everything passes.</li>
-<li><strong>Hire a licensed contractor.</strong> Look up the license at <a href="https://www.cslb.ca.gov" rel="noopener">cslb.ca.gov</a> first.</li>
-</ol>
-</section>
-
-<section>
-<h2>What it costs</h2>
-<p>As a rough guide, one Los Angeles company <a href="https://cali-adu.com/blog/cost-to-build-adu/" rel="noopener">estimates $165,000 to $420,000</a> to build a new detached backyard home, depending on size. Get your own bids, because your lot, utilities and finishes change the number.</p>
-</section>
+<li><strong>Call your city's planning desk</strong> with the address. Ask what a new detached ADU can be on your lot.</li>
+<li><strong>Pick a plan</strong> your city has pre-approved, if one fits. State law gives those a 30-day answer once your application is complete.</li>
+<li><strong>Hire a licensed contractor.</strong> Look up the license at <a href="https://www.cslb.ca.gov" rel="noopener">cslb.ca.gov</a> first, and get more than one bid.</li>
+</ol></section>
+<section><h2>What it costs</h2>
+<p>As a rough guide, one Los Angeles company <a href="https://cali-adu.com/blog/cost-to-build-adu/" rel="noopener">estimates $165,000 to $420,000</a> to build a new detached backyard home, depending on size. Your lot, utilities and finishes change the number.</p></section>
 </main>
-
 <footer><div class="in">
-<p><strong>This is an independent site.</strong> It isn't run by or connected to the City of Long Beach, and nobody pays to be listed here.</p>
-<p class="small">City maps are for information only and can be out of date, so this is a starting point and not a zoning decision. Rules come from the city's <a href="https://longbeach.gov/lbcd/information-bulletins/ib-pz-001/">planning bulletin</a>, <a href="https://longbeach.gov/lbds/building/lbpaadu/">pre-approved plans page</a> and <a href="https://longbeach.gov/lbcd/adus/">ADU page</a>, checked December 26, 2026. We count page visits without cookies.</p>
+<p><strong>This is an independent site.</strong> It isn't run by any city or county, and nobody pays to be listed here.</p>
+<p class="small">Public maps can be out of date, so treat this as a starting point and not a zoning decision. Lots and buildings come from Los Angeles County. Zoning comes from the City of Los Angeles and the City of Long Beach. Plan lists were read December 26, 2026. We count page visits without cookies.</p>
 </div></footer>
-
-<script>
-(function(){
-"use strict";
-var GIS="https://services6.arcgis.com/yCArG7wGXGyWLqav/arcgis/rest/services/";
-var $=function(i){return document.getElementById(i)},NS="http://www.w3.org/2000/svg";
-var lots=[],mine=null,size=800,home=null,view=null,run=0;
-
-function say(t,bad){$("msg").textContent=t;$("msg").className=bad?"bad":""}
-function count(p){try{navigator.sendBeacon("https://chordloop-studio.onrender.com/v",JSON.stringify({t:"view",p:"/backyard/"+p}))}catch(e){}}
-
-function geocode(q){return new Promise(function(ok,no){
-  var cb="cb"+Date.now(),s=document.createElement("script"),t=setTimeout(function(){end();no(new Error("slow"))},15000);
-  function end(){clearTimeout(t);s.remove();window[cb]=function(){}}
-  window[cb]=function(d){end();ok((d&&d.result&&d.result.addressMatches)||[])};
-  s.onerror=function(){end();no(new Error("net"))};
-  s.src="https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=jsonp&callback="+cb+"&address="+encodeURIComponent(q);
-  document.head.appendChild(s)})}
-
-function layer(name,pt,extra){
-  var p=new URLSearchParams(Object.assign({geometry:pt[0]+","+pt[1],geometryType:"esriGeometryPoint",inSR:4326,spatialRel:"esriSpatialRelIntersects",outFields:"*",returnGeometry:false,f:"json"},extra||{}));
-  return fetch(GIS+name+"/FeatureServer/0/query?"+p).then(function(r){return r.json()}).then(function(j){if(j.error||!j.features)throw new Error("layer");return j.features})}
-
-/* Feet east and north of the address: accurate to well under 1% over a city block. */
-function local(o){var r=Math.PI/180,la=o[1]*r,my=(111132.92-559.82*Math.cos(2*la))*3.28084,mx=(111412.84*Math.cos(la)-93.5*Math.cos(3*la))*3.28084;
-  return{to:function(p){return[(p[0]-o[0])*mx,(p[1]-o[1])*my]},back:function(p){return[o[0]+p[0]/mx,o[1]+p[1]/my]}}}
-function signed(r){for(var a=0,i=0,j=r.length-1;i<r.length;j=i++)a+=r[j][0]*r[i][1]-r[i][0]*r[j][1];return a/2}
-function area(rs){return Math.abs(rs.reduce(function(s,r){return s+signed(r)},0))}
-function inside(p,rs){var c=false;rs.forEach(function(r){for(var i=0,j=r.length-1;i<r.length;j=i++)if((r[i][1]>p[1])!==(r[j][1]>p[1])&&p[0]<(r[j][0]-r[i][0])*(p[1]-r[i][1])/(r[j][1]-r[i][1])+r[i][0])c=!c});return c}
-function dist(p,rs){if(inside(p,rs))return 0;var m=1e9;rs.forEach(function(r){for(var i=1;i<r.length;i++){var a=r[i-1],b=r[i],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));m=Math.min(m,Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy))}});return m}
-function middle(rs){var r=rs[0],x=0,y=0,a=signed(r);for(var i=0,j=r.length-1;i<r.length;j=i++){var k=r[j][0]*r[i][1]-r[i][0]*r[j][1];x+=(r[j][0]+r[i][0])*k;y+=(r[j][1]+r[i][1])*k}
-  var c=a?[x/(6*a),y/(6*a)]:r[0];if(inside(c,rs))return c;
-  for(var g=1;g<40;g++)for(var h=0;h<12;h++){var q=[c[0]+g*4*Math.cos(h*.5236),c[1]+g*4*Math.sin(h*.5236)];if(inside(q,rs))return q}return r[0]}
-/* Turn the block to line up with the lot's longest side. */
-function angle(rs){var b=0,t=0;for(var r=rs[0],i=1;i<r.length;i++){var dx=r[i][0]-r[i-1][0],dy=r[i][1]-r[i-1][1],l=Math.hypot(dx,dy);if(l>b){b=l;t=Math.atan2(dy,dx)}}return t}
-
-function el(n,at,p){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e}
-function draw(){
-  var m=$("map");m.textContent="";
-  var xs=[],ys=[];mine.rs[0].forEach(function(p){xs.push(p[0]);ys.push(p[1])});
-  var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys),pad=Math.max(28,.22*Math.max(x1-x0,y1-y0));
-  var W=m.clientWidth||340,H=m.clientHeight||340,k=Math.min(W/(x1-x0+2*pad),H/(y1-y0+2*pad)),cx=(x0+x1)/2,cy=(y0+y1)/2;
-  view={k:k};m.setAttribute("viewBox","0 0 "+W+" "+H);
-  var X=function(p){return(W/2+(p[0]-cx)*k).toFixed(1)+" "+(H/2-(p[1]-cy)*k).toFixed(1)};
-  var path=function(rs){return rs.map(function(r){return"M"+r.map(X).join("L")+"Z"}).join("")};
-  lots.forEach(function(l){if(l===mine)return;var e=el("path",{d:path(l.rs),"class":"near","fill-rule":"evenodd"},m);e.addEventListener("click",function(){choose(l,true)})});
-  el("path",{d:path(mine.rs),"class":"mine","fill-rule":"evenodd"},m);
-  var w=size===800?40:20.75,h=20,t=-angle(mine.rs)*180/Math.PI,g=el("g",{},m);
-  el("rect",{x:-w*k/2,y:-h*k/2,width:w*k,height:h*k,"class":"home",transform:"rotate("+t+")"},g);
-  el("text",{y:5},g).textContent=size;
-  var put=function(){var q=X(home).split(" ");g.setAttribute("transform","translate("+q[0]+" "+q[1]+")")};put();
-  g.addEventListener("pointerdown",function(e){e.preventDefault();var s=[e.clientX,e.clientY],o=home.slice();g.setPointerCapture(e.pointerId);
-    var mv=function(v){home=[o[0]+(v.clientX-s[0])/k,o[1]-(v.clientY-s[1])/k];put()},up=function(){g.removeEventListener("pointermove",mv);g.removeEventListener("pointerup",up);g.removeEventListener("pointercancel",up)};
-    g.addEventListener("pointermove",mv);g.addEventListener("pointerup",up);g.addEventListener("pointercancel",up)})}
-
-function row(t,d){var v=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=t;b.textContent=d;v.append(a,b);$("facts").appendChild(v)}
-var UNKNOWN="We couldn't check this just now. Ask the Planning Bureau at 562-570-6194.";
-
-function choose(l,tapped){
-  mine=l;home=middle(l.rs);draw();
-  var id=++run,pt=l.back(home);$("facts").textContent="";
-  row("Lot size","About "+(Math.round(area(l.rs)/50)*50).toLocaleString("en-US")+" sq ft, measured from the city's map");
-  if(tapped)$("where").textContent="The lot you picked";
-  return Promise.allSettled([layer("Zoning",pt),layer("Coastal_Zone",pt),layer("HistoricDistricts",pt),layer("Parking_Exempt_Areas",pt)]).then(function(r){
-    if(id!==run)return;
-    var got=function(i){return r[i].status==="fulfilled"?r[i].value:null},z=got(0),c=got(1),h=got(2),p=got(3);
-    var s=z&&z[0]&&z[0].attributes&&z[0].attributes.ZONING_SYMBOL;
-    row("Zoning",!z?UNKNOWN:!s?"The city's map shows no zone here. Ask the Planning Bureau.":
-      /^R-?[12](?!\d)/i.test(s)?s+". This is a one- or two-family zone, which is what the pre-approved plans are for.":
-      /^R/i.test(s)?s+". This zone can hold multi-family buildings, and different backyard home rules can apply. Ask if a pre-approved plan works here.":
-      s+". This isn't a standard one- or two-family zone. Ask the Planning Bureau before you spend anything.");
-    row("Size limit","On a single-family lot, one new detached home of up to 800 sq ft. Converting a garage follows different rules.");
-    row("Coastal zone",!c?UNKNOWN:c.length?"Yes. You'll need a local coastal permit as well, with no public hearing, and you can't use same-day counter review.":"No, according to the city's map.");
-    row("Historic district",!h?UNKNOWN:h.length?"Yes, "+((h[0].attributes||{}).HISTORIC_SITE||"a historic district")+". You'll need a Certificate of Appropriateness, and you can't use same-day counter review.":"No. Individual landmarks aren't checked here.");
-    row("Parking",!p||!h?UNKNOWN:p.length||h.length?"No extra space should be needed, because of where the lot is.":"Not needed if you're within a half-mile walk of a transit stop, among other exceptions. Confirm with the city.");
-  })}
-
-$("f").addEventListener("submit",function(e){
-  e.preventDefault();var q=$("a").value.trim();if(!q)return;
-  if(!/long\s*beach/i.test(q))q=q.replace(/,?\s*(ca\s*)?(\d{5})?$/i,function(m,a,z){return", Long Beach, CA"+(z&&/^9/.test(z)?" "+z:"")});
-  $("go").disabled=true;say("Looking up your lot…");$("result").hidden=true;
-  geocode(q).then(function(ms){
-    var m=ms.filter(function(x){return/LONG BEACH/i.test(x.matchedAddress)})[0];
-    if(!m)throw new Error("none");
-    var o=[m.coordinates.x,m.coordinates.y],L=local(o);
-    return layer("Assessor_Parcels",o,{distance:60,units:"esriSRUnit_Meter",outFields:"APN",returnGeometry:true,outSR:4326}).then(function(fs){
-      var seen={};lots=[];
-      fs.forEach(function(f){if(!f.geometry||!f.geometry.rings)return;var rs=f.geometry.rings.map(function(r){return r.map(L.to)}),c=rs[0][0].map(Math.round).join()+Math.round(area(rs));if(seen[c])return;seen[c]=1;lots.push({rs:rs,back:L.back,d:dist([0,0],rs)})});
-      if(!lots.length)throw new Error("nolot");
-      lots.sort(function(a,b){return a.d-b.d||area(a.rs)-area(b.rs)});
-      $("where").textContent=m.matchedAddress.split(",")[0].toLowerCase().replace(/(^|\s)[a-z]/g,function(x){return x.toUpperCase()});
-      $("result").hidden=false;say("");
-      var done=choose(lots[0]);$("result").scrollIntoView();$("where").focus({preventScroll:true});count("lookup");return done})
-  }).catch(function(err){
-    say(err.message==="none"?"We couldn't find that address in Long Beach. Check the spelling, and leave off any unit number.":
-        err.message==="nolot"?"We found the address but no lot on the city's map there. Try a neighbor's number.":
-        "The map service didn't answer. Please try again in a minute.",true);count("lookup-failed")
-  }).then(function(){$("go").disabled=false})});
-
-document.querySelectorAll(".pick").forEach(function(b){b.addEventListener("click",function(){size=+b.dataset.s;document.querySelectorAll(".pick").forEach(function(x){x.setAttribute("aria-pressed",x===b)});if(mine)draw()})});
-document.querySelectorAll("[data-call]").forEach(function(a){a.addEventListener("click",function(){count("call-designer")})});
-var lastW=0;window.addEventListener("resize",function(){var w=$("map").clientWidth;if(mine&&w!==lastW){lastW=w;draw()}});
-})();
-</script>
+<script src="app.js?v=3"></script>
 <script async src="https://chordloop-studio.onrender.com/v.js"></script>
 </body>
 </html>
