@@ -124,11 +124,11 @@ function choose(l,tapped){
   mine=l;var c=cityOf(l),sz=sizesFor(c),id=++run,res=null;
   if(tapped)$("where").textContent=l.a.SitusAddress?title(l.a.SitusAddress):"The lot you picked";
   if(haveBlds)res=fit(l.rs,blds,pt,sz);
-  var sp=res&&res.now&&res.now.spot;home=null;if(sp)pick(sp.w,sp.h,sp.at);else pick(20,20,middle(l.rs));
+  var sp=res&&(res.now||res.cleared||{}).spot;home=null;if(sp)pick(sp.w,sp.h,sp.at);else pick(20,20,middle(l.rs));
   var A=area(l.rs),v,n,many=l.a.Units1>1||/two|three|four|five|apart|condo/i.test(l.a.UseDescription||""),homeLot=/resid/i.test(l.a.UseType||"");
   if(A>2e5){v="This lot is too big to check here.";n="We only size up ordinary home lots."}
   else if(!res){v="We drew your lot, but couldn't load its buildings.";n="Drag the yellow block to try spots, and allow for your house."}
-  else if(!res.own.length){v=res.now?"The map shows open land with room for a "+num(res.now.size)+" sq ft home.":"We couldn't find room on this lot.";n="No building shows on this lot. A backyard home has to go with a main home."}
+  else if(!res.own.length){v=res.now?"The map shows open land with room for a home of "+num(res.now.size)+" sq ft.":"We couldn't find room on this lot.";n="No building shows on this lot. A backyard home has to go with a main home."}
   else if(res.now){v=res.now.size===sz[sz.length-1]?"It looks like there's room for the full "+num(res.now.size)+" sq ft.":"It looks like up to about "+num(res.now.size)+" sq ft could fit.";n=res.cleared?"If the smaller buildings on the lot came down, up to "+num(res.cleared.size)+" sq ft could fit.":"The yellow block shows one spot. Drag it, or change its size below."}
   else if(res.cleared){v="There's no open spot right now, but "+num(res.cleared.size)+" sq ft could fit if the smaller buildings came down.";n="Converting a garage is often another way to do it, and follows easier rules."}
   else{v="We couldn't find room for a separate home of 200 sq ft or more.";n="Converting a garage or part of the house may still work, and follows easier rules."}

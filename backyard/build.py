@@ -109,7 +109,7 @@ def page(path, town, title, desc, h1, lead, first):
 <link rel="canonical" href="{SITE}{path}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<link rel="stylesheet" href="{up}style.css?v=3">
+<link rel="stylesheet" href="{up}style.css?v=4">
 </head>
 <body data-town="{town}">
 <header class="top"><main>
@@ -151,7 +151,7 @@ def page(path, town, title, desc, h1, lead, first):
 <p><strong>This is an independent site.</strong> It isn't run by any city or county, and nobody pays to be listed here.</p>
 <p class="small">Public maps can be out of date, so treat this as a starting point and not a zoning decision. Lots and buildings come from Los Angeles County. Zoning comes from the City of Los Angeles and the City of Long Beach. Plan lists were read December 26, 2026. We count page visits without cookies.</p>
 </div></footer>
-<script src="{up}app.js?v=3"></script>
+<script src="{up}app.js?v=4"></script>
 <script async src="https://chordloop-studio.onrender.com/v.js"></script>
 </body>
 </html>
